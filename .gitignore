@@ -1,0 +1,52 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql.gz
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Go build artifacts
+api/bin/
+*.test
+coverage.out
+
+# Embedded UI build output (filled by `make build-ui`; .gitkeep keeps the dir for go:embed)
+api/internal/adapter/http/webui/dist/*
+!api/internal/adapter/http/webui/dist/.gitkeep
+
+# Frontend
+www/node_modules/
+www/dist/
+*.tsbuildinfo
+
+# Python bytecode (scripts/)
+__pycache__/
+*.pyc
+
+# prebuilt deploy bundle (binary + copies of scripts/SQL) — not source
+
+/maildatos-deploy/
+/maildatos-deploy.tar.gz
+
+# release bundles built by scripts/make_release.sh
+/dist/
+
+# internal engineering docs — never public
+/PLAN.md
+/PROGRESS.md
+docs/PLAN.md
+docs/INSTALL_AUDIT_*.md
+docs/PHASE*.md
+docs/ACCOUNTS_UNIFICATION.md

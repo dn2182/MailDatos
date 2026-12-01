@@ -1,0 +1,2155 @@
+basePath: /api/v1
+definitions:
+  db.AccountRow:
+    properties:
+      admin_domain_id:
+        type: string
+      admin_domain_name:
+        type: string
+      created_at:
+        type: string
+      daily_receive_limit:
+        type: integer
+      daily_send_limit:
+        type: integer
+      display_name:
+        type: string
+      domain_id:
+        type: string
+      domain_name:
+        type: string
+      email:
+        type: string
+      forward_keep_copy:
+        type: boolean
+      forward_to:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      is_admin:
+        type: boolean
+      last_login_at:
+        type: string
+      local_part:
+        type: string
+      max_message_mb:
+        type: integer
+      quota_gb:
+        type: number
+      received_today:
+        type: integer
+      sent_today:
+        type: integer
+      used_gb:
+        type: number
+    type: object
+  db.AccountStatRow:
+    properties:
+      day:
+        type: string
+      received_count:
+        type: integer
+      sent_count:
+        type: integer
+    type: object
+  db.AliasRow:
+    properties:
+      domain_id:
+        type: string
+      domain_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      local_part:
+        type: string
+      target_external:
+        type: string
+      target_mailbox:
+        type: string
+      target_mailbox_id:
+        type: string
+    type: object
+  db.AuditLogRow:
+    properties:
+      account_email:
+        type: string
+      account_id:
+        type: string
+      action:
+        type: string
+      created_at:
+        type: string
+      details:
+        type: object
+      entity:
+        type: string
+      entity_id:
+        type: string
+      id:
+        type: integer
+    type: object
+  db.AuthAttemptRow:
+    properties:
+      attempted_at:
+        type: string
+      id:
+        type: integer
+      ip:
+        type: string
+      protocol:
+        type: string
+      success:
+        type: boolean
+      username:
+        type: string
+    type: object
+  db.AutoreplyRow:
+    properties:
+      body:
+        type: string
+      enabled:
+        type: boolean
+      ends_at:
+        type: string
+      starts_at:
+        type: string
+      subject:
+        type: string
+    type: object
+  db.BanRow:
+    properties:
+      banned_at:
+        type: string
+      banned_until:
+        type: string
+      fail_count:
+        type: integer
+      id:
+        type: integer
+      ip:
+        type: string
+      lifted_at:
+        type: string
+      reason:
+        type: string
+      source:
+        type: string
+    type: object
+  db.DKIMKeyListRow:
+    properties:
+      algorithm:
+        type: string
+      created_at:
+        type: string
+      domain_id:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      public_txt:
+        type: string
+      rotated_at:
+        type: string
+      selector:
+        type: string
+      status:
+        type: string
+    type: object
+  db.DashboardStats:
+    properties:
+      domains_total:
+        type: integer
+      domains_verified:
+        type: integer
+      inbound_last_24h:
+        type: integer
+      mailboxes_total:
+        type: integer
+      outbound_failed:
+        type: integer
+      outbound_queued:
+        type: integer
+      received_today:
+        type: integer
+      sent_today:
+        type: integer
+      storage_used_gb:
+        type: number
+      webhook_errors_last_24h:
+        type: integer
+    type: object
+  db.DomainRow:
+    properties:
+      alias_of:
+        type: string
+      alias_of_name:
+        type: string
+      created_at:
+        type: string
+      dns_last_checked_at:
+        type: string
+      dns_ok:
+        type: boolean
+      id:
+        type: string
+      inbound_status:
+        type: string
+      is_active:
+        type: boolean
+      mailbox_count:
+        type: integer
+      name:
+        type: string
+      outbound_status:
+        type: string
+      resend_domain_id:
+        type: string
+      transport:
+        type: string
+    type: object
+  db.GroupDetailRow:
+    properties:
+      created_at:
+        type: string
+      display_name:
+        type: string
+      domain_id:
+        type: string
+      domain_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      local_part:
+        type: string
+      members:
+        items:
+          type: object
+        type: array
+      updated_at:
+        type: string
+    type: object
+  db.GroupRow:
+    properties:
+      created_at:
+        type: string
+      display_name:
+        type: string
+      domain_id:
+        type: string
+      domain_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      local_part:
+        type: string
+      member_count:
+        type: integer
+    type: object
+  db.OutboundRcptRow:
+    properties:
+      attempts:
+        type: integer
+      last_code:
+        type: integer
+      last_error:
+        type: string
+      rcpt:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  db.OutboundRow:
+    properties:
+      attempts:
+        type: integer
+      from_addr:
+        type: string
+      id:
+        type: string
+      last_error:
+        type: string
+      mailbox_id:
+        type: string
+      queued_at:
+        type: string
+      resend_email_id:
+        type: string
+      sent_at:
+        type: string
+      status:
+        type: string
+      subject:
+        type: string
+      to_addrs:
+        items:
+          type: string
+        type: array
+      transport:
+        type: string
+    type: object
+  db.ResendAPIKeyRow:
+    properties:
+      created_at:
+        type: string
+      domain_id:
+        type: string
+      id:
+        type: string
+      label:
+        type: string
+      revoked_at:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  db.WebhookEventRow:
+    properties:
+      error:
+        type: string
+      event_id:
+        type: string
+      event_type:
+        type: string
+      id:
+        type: string
+      processed:
+        type: boolean
+      received_at:
+        type: string
+    type: object
+  handlers.activeRequest:
+    properties:
+      is_active:
+        type: boolean
+    type: object
+  handlers.adminCreateRequest:
+    properties:
+      display_name:
+        type: string
+      domain_id:
+        description: nil = super admin; set = domain admin for that domain
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  handlers.adminRoleRequest:
+    properties:
+      domain_id:
+        description: 'admin only: nil = super, set = domain admin'
+        type: string
+      is_admin:
+        type: boolean
+    type: object
+  handlers.adminScopeRequest:
+    properties:
+      domain_id:
+        description: null = promote to super admin
+        type: string
+    type: object
+  handlers.adminUpdateRequest:
+    properties:
+      display_name:
+        type: string
+    type: object
+  handlers.aliasCreateRequest:
+    properties:
+      domain_id:
+        type: string
+      local_part:
+        type: string
+      target_external:
+        type: string
+      target_mailbox_id:
+        type: string
+    type: object
+  handlers.autoreplyBody:
+    properties:
+      body:
+        type: string
+      enabled:
+        type: boolean
+      ends_at:
+        type: string
+      starts_at:
+        type: string
+      subject:
+        type: string
+    type: object
+  handlers.banCreateRequest:
+    properties:
+      duration_minutes:
+        type: integer
+      ip:
+        type: string
+      reason:
+        type: string
+    type: object
+  handlers.banCreateResponse:
+    properties:
+      banned_until:
+        type: string
+    type: object
+  handlers.dkimKeyCreateRequest:
+    properties:
+      domain_id:
+        type: string
+    type: object
+  handlers.dkimKeyUpdateRequest:
+    properties:
+      status:
+        type: string
+    type: object
+  handlers.domainCreateRequest:
+    properties:
+      alias_of_domain_id:
+        type: string
+      name:
+        type: string
+    type: object
+  handlers.domainDetail:
+    properties:
+      alias_of:
+        type: string
+      alias_of_name:
+        type: string
+      created_at:
+        type: string
+      dns_last_checked_at:
+        type: string
+      dns_ok:
+        type: boolean
+      dns_results:
+        type: object
+      id:
+        type: string
+      inbound_status:
+        type: string
+      is_active:
+        type: boolean
+      mailbox_count:
+        type: integer
+      name:
+        type: string
+      outbound_status:
+        type: string
+      resend_domain_id:
+        type: string
+      transport:
+        type: string
+    type: object
+  handlers.domainTransportRequest:
+    properties:
+      force:
+        description: |-
+          Force skips the server-readiness gate when switching to direct — the
+          operator accepts the deliverability risk. The DKIM-key requirement is
+          never skipped (unsigned direct mail must not leave the box).
+        type: boolean
+      transport:
+        type: string
+    type: object
+  handlers.domainUpdateRequest:
+    properties:
+      alias_of:
+        description: |-
+          AliasOf: key absent = leave alias unchanged; present with null =
+          un-alias (become a real domain); present with a uuid = (re)target.
+        type: string
+      is_active:
+        type: boolean
+    type: object
+  handlers.forwardRequest:
+    properties:
+      forward_to:
+        type: string
+      keep_copy:
+        type: boolean
+    type: object
+  handlers.groupCreateRequest:
+    properties:
+      display_name:
+        type: string
+      domain_id:
+        type: string
+      local_part:
+        type: string
+    type: object
+  handlers.groupMemberRequest:
+    properties:
+      mailbox_id:
+        type: string
+    type: object
+  handlers.groupUpdateRequest:
+    properties:
+      display_name:
+        type: string
+      is_active:
+        type: boolean
+    type: object
+  handlers.limitsRequest:
+    properties:
+      daily_receive_limit:
+        type: integer
+      daily_send_limit:
+        type: integer
+      max_message_mb:
+        type: integer
+    type: object
+  handlers.loginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  handlers.loginResponse:
+    properties:
+      admin_domain_id:
+        description: nil = super admin
+        type: string
+      admin_domain_name:
+        description: for display ("acme.com admin")
+        type: string
+      display_name:
+        type: string
+      is_admin:
+        type: boolean
+      token:
+        description: API clients; the browser UI deliberately does not persist it.
+        type: string
+      webmail_url:
+        description: '"" = webmail not installed'
+        type: string
+    type: object
+  handlers.mailboxAliasRequest:
+    properties:
+      domain_id:
+        type: string
+      local_part:
+        type: string
+    type: object
+  handlers.mailboxCreateRequest:
+    properties:
+      aliases:
+        items:
+          $ref: '#/definitions/handlers.mailboxAliasRequest'
+        type: array
+      display_name:
+        type: string
+      domain_id:
+        type: string
+      local_part:
+        type: string
+      password:
+        type: string
+      quota_gb:
+        type: number
+    type: object
+  handlers.mailboxUpdateRequest:
+    properties:
+      display_name:
+        type: string
+    type: object
+  handlers.passwordRequest:
+    properties:
+      password:
+        type: string
+    type: object
+  handlers.quotaRequest:
+    properties:
+      quota_gb:
+        type: number
+    type: object
+  handlers.resendKeyCreateRequest:
+    properties:
+      domain_id:
+        type: string
+      key_value:
+        type: string
+      label:
+        type: string
+      status:
+        description: active|disabled|revoked; blank defaults to active
+        type: string
+    type: object
+  handlers.resendKeyRotateRequest:
+    properties:
+      key_value:
+        type: string
+    type: object
+  handlers.resendKeyUpdateRequest:
+    properties:
+      domain_id:
+        type: string
+      key_value:
+        description: nil = leave the stored key unchanged
+        type: string
+      label:
+        type: string
+      status:
+        description: active|disabled|revoked
+        type: string
+    type: object
+  handlers.resendSettingsRequest:
+    properties:
+      webhook_secret:
+        type: string
+    type: object
+  handlers.resendSettingsResponse:
+    properties:
+      webhook_secret_configured:
+        type: boolean
+      webhook_secret_source:
+        type: string
+    type: object
+  handlers.resendUpdateResponse:
+    properties:
+      saved:
+        type: boolean
+    type: object
+  readiness.Check:
+    properties:
+      detail:
+        type: string
+      name:
+        type: string
+      status:
+        $ref: '#/definitions/readiness.Status'
+    type: object
+  readiness.Report:
+    properties:
+      checked_at:
+        type: string
+      checks:
+        items:
+          $ref: '#/definitions/readiness.Check'
+        type: array
+      ready:
+        type: boolean
+      warmup_notice:
+        type: string
+    type: object
+  readiness.Status:
+    enum:
+    - ok
+    - warn
+    - fail
+    type: string
+    x-enum-varnames:
+    - StatusOK
+    - StatusWarn
+    - StatusFail
+  resend.Record:
+    properties:
+      name:
+        type: string
+      priority:
+        type: string
+      record:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+      value:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Admin REST API for MailDatos.
+  license:
+    name: Apache License 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+  title: MailDatos Admin API
+  version: "1.0"
+paths:
+  /admins:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.AccountRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List admin accounts (a filtered view of the accounts table)
+      tags:
+      - admins
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: admin
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.adminCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Create an admin account (dormant until its domain is hosted)
+      tags:
+      - admins
+  /admins/{id}:
+    delete:
+      parameters:
+      - description: admin id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Permanently delete an admin account
+      tags:
+      - admins
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: admin id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: display name
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.adminUpdateRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Update an admin's display name
+      tags:
+      - admins
+  /admins/{id}/active:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: admin id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: active flag
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.activeRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Activate or deactivate an admin account
+      tags:
+      - admins
+  /admins/{id}/password:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: admin id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: password
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.passwordRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Change an admin's password
+      tags:
+      - admins
+  /admins/{id}/role:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: account id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: role
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.adminRoleRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Promote a mailbox user to admin, or demote an admin to a regular user
+        (mailbox preserved)
+      tags:
+      - admins
+  /admins/{id}/scope:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: admin id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: scope
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.adminScopeRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Change an admin's scope (null = super admin, set = domain admin)
+      tags:
+      - admins
+  /aliases:
+    get:
+      parameters:
+      - description: domain id filter
+        in: query
+        name: domain_id
+        type: string
+      - description: owning mailbox id filter
+        in: query
+        name: mailbox_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.AliasRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List aliases (optionally filtered by domain and/or owning mailbox)
+      tags:
+      - aliases
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: alias
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.aliasCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: 'Create an alias (exactly one target: mailbox or external)'
+      tags:
+      - aliases
+  /aliases/{id}:
+    delete:
+      parameters:
+      - description: alias id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Delete an alias
+      tags:
+      - aliases
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.loginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.loginResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Account login (panel and, once built, portal share this endpoint)
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Admin logout (revokes the current session)
+      tags:
+      - auth
+  /dashboard:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.DashboardStats'
+      security:
+      - Bearer: []
+      summary: Aggregate counters for the admin dashboard
+      tags:
+      - dashboard
+  /dkim-keys:
+    get:
+      parameters:
+      - description: restrict to one domain
+        in: query
+        name: domain_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.DKIMKeyListRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List DKIM signing keys (all domains for a super admin; the caller's
+        own domain for a domain admin). Pass domain_id to filter.
+      tags:
+      - dkim
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: domain to generate a key for
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.dkimKeyCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/resend.Record'
+      security:
+      - Bearer: []
+      summary: Generate (or rotate) a domain's DKIM signing key — same behaviour as
+        POST /domains/{id}/dkim
+      tags:
+      - dkim
+  /dkim-keys/{id}:
+    delete:
+      parameters:
+      - description: key id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Delete a DKIM key
+      tags:
+      - dkim
+    get:
+      parameters:
+      - description: key id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.DKIMKeyListRow'
+      security:
+      - Bearer: []
+      summary: Get a single DKIM key (no private material)
+      tags:
+      - dkim
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: key id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: status to set
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.dkimKeyUpdateRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Change a DKIM key's status (active/inactive/revoked) — key material
+        is immutable via the panel; use rotate to replace it
+      tags:
+      - dkim
+  /dkim-keys/{id}/rotate:
+    post:
+      parameters:
+      - description: key id to rotate
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/resend.Record'
+      security:
+      - Bearer: []
+      summary: 'Rotate a DKIM key: generate a fresh key pair for the same domain+selector,
+        deactivating this one'
+      tags:
+      - dkim
+  /domains:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.DomainRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List domains
+      tags:
+      - domains
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: domain
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.domainCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handlers.domainDetail'
+      security:
+      - Bearer: []
+      summary: Create a domain (registers with Resend when a key is configured); optionally
+        an alias of a real domain
+      tags:
+      - domains
+  /domains/{id}:
+    delete:
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Permanently delete a domain (refuses while it still has mailboxes,
+        aliases, groups, or alias-domain children)
+      tags:
+      - domains
+    get:
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.domainDetail'
+      security:
+      - Bearer: []
+      summary: Get a domain with its DNS results
+      tags:
+      - domains
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: settings (omit a field to leave it unchanged)
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.domainUpdateRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Edit domain settings (alias target, active flag). The name is immutable.
+      tags:
+      - domains
+  /domains/{id}/deactivate:
+    post:
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Deactivate a domain (soft off — mailboxes/aliases on it stop routing;
+        use DELETE for permanent removal)
+      tags:
+      - domains
+  /domains/{id}/dkim:
+    post:
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/resend.Record'
+      security:
+      - Bearer: []
+      summary: Generate (or rotate) a domain's DKIM signing key; returns the DNS TXT
+        record to publish
+      tags:
+      - domains
+  /domains/{id}/dns-check:
+    post:
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.domainDetail'
+      security:
+      - Bearer: []
+      summary: Run a DNS sweep now and return the updated domain
+      tags:
+      - domains
+  /domains/{id}/records:
+    get:
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/resend.Record'
+            type: array
+      security:
+      - Bearer: []
+      summary: 'Required DNS records for the domain''s transport mode (resend: Resend''s
+        records + our imap./smtp. A records; direct: MX/SPF/DKIM/DMARC + the same
+        A records)'
+      tags:
+      - domains
+  /domains/{id}/transport:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: domain id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: transport
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.domainTransportRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Switch a domain's outbound/inbound transport between resend and direct
+      tags:
+      - domains
+  /events:
+    get:
+      parameters:
+      - description: max rows (default 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.WebhookEventRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List recent webhook events (the inbound/delivery ledger)
+      tags:
+      - events
+  /groups:
+    get:
+      parameters:
+      - description: domain id filter
+        in: query
+        name: domain_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.GroupRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List mail groups (optionally filtered by domain)
+      tags:
+      - groups
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: group
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.groupCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Create a mail group (distribution list) on a registered domain
+      tags:
+      - groups
+  /groups/{id}:
+    delete:
+      parameters:
+      - description: group id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Delete a mail group
+      tags:
+      - groups
+    get:
+      parameters:
+      - description: group id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.GroupDetailRow'
+      security:
+      - Bearer: []
+      summary: Get a mail group with its members
+      tags:
+      - groups
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: group id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.groupUpdateRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Update a mail group's display name or active flag (null fields left
+        unchanged)
+      tags:
+      - groups
+  /groups/{id}/members:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: group id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: member
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.groupMemberRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Add a mailbox to a mail group (idempotent)
+      tags:
+      - groups
+  /groups/{id}/members/{mailbox_id}:
+    delete:
+      parameters:
+      - description: group id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: mailbox id
+        in: path
+        name: mailbox_id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Remove a mailbox from a mail group
+      tags:
+      - groups
+  /help:
+    get:
+      produces:
+      - text/markdown
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      security:
+      - Bearer: []
+      summary: Setup guide (markdown)
+      tags:
+      - help
+  /mailboxes:
+    get:
+      parameters:
+      - description: domain id filter
+        in: query
+        name: domain_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.AccountRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List all accounts (optionally filtered by domain) — including dormant
+        panel-only admins, which have no mailbox until their domain is hosted
+      tags:
+      - mailboxes
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.mailboxCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Create a mailbox, optionally with initial aliases (atomic — any address
+        conflict rolls back the whole create)
+      tags:
+      - mailboxes
+  /mailboxes/{id}:
+    delete:
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Permanently delete a mailbox and its stored mail
+      tags:
+      - mailboxes
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: display name
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.mailboxUpdateRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Update a mailbox's display name
+      tags:
+      - mailboxes
+  /mailboxes/{id}/active:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: active flag
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.activeRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Activate or deactivate a mailbox
+      tags:
+      - mailboxes
+  /mailboxes/{id}/autoreply:
+    get:
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.AutoreplyRow'
+      security:
+      - Bearer: []
+      summary: Get a mailbox autoreply
+      tags:
+      - mailboxes
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: autoreply
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.autoreplyBody'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Set a mailbox autoreply
+      tags:
+      - mailboxes
+  /mailboxes/{id}/forward:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: forwarding
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.forwardRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Set mailbox forwarding (empty forward_to clears it)
+      tags:
+      - mailboxes
+  /mailboxes/{id}/limits:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: limits
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.limitsRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Set mailbox send/receive/size limits (null = unchanged, 0 = unlimited)
+      tags:
+      - mailboxes
+  /mailboxes/{id}/password:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: password
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.passwordRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Change a mailbox password
+      tags:
+      - mailboxes
+  /mailboxes/{id}/quota:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: quota
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.quotaRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Set a mailbox storage quota (GB, 0 = unlimited)
+      tags:
+      - mailboxes
+  /mailboxes/{id}/stats:
+    get:
+      parameters:
+      - description: mailbox id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: window in days (default 30)
+        in: query
+        name: days
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.AccountStatRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: Daily send/received counts for a mailbox
+      tags:
+      - mailboxes
+  /queue:
+    get:
+      parameters:
+      - description: filter by status (queued/sending/sent/delivered/failed/bounced)
+        in: query
+        name: status
+        type: string
+      - description: max rows (default 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.OutboundRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List outbound queue messages
+      tags:
+      - queue
+  /queue/{id}/recipients:
+    get:
+      parameters:
+      - description: message id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.OutboundRcptRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: Per-recipient delivery state for a direct-transport message
+      tags:
+      - queue
+  /queue/{id}/retry:
+    post:
+      parameters:
+      - description: message id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Re-queue a failed/bounced message
+      tags:
+      - queue
+  /resend-keys:
+    get:
+      parameters:
+      - description: restrict to one domain
+        in: query
+        name: domain_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.ResendAPIKeyRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List managed Resend API keys (all domains plus the default for a super
+        admin; the caller's own domain for a domain admin — key material never returned).
+        Pass domain_id to filter.
+      tags:
+      - resend-keys
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: label + key value; domain_id optional (null = account-wide)
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.resendKeyCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/db.ResendAPIKeyRow'
+      security:
+      - Bearer: []
+      summary: Add a Resend API key
+      tags:
+      - resend-keys
+  /resend-keys/{id}:
+    delete:
+      parameters:
+      - description: key id
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Delete a Resend API key
+      tags:
+      - resend-keys
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: key id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: fields to change
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.resendKeyUpdateRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Update a Resend API key. Any field left out of the body keeps its current
+        value; key_value additionally distinguishes "field absent" (unchanged) since
+        it is never returned by GET/list.
+      tags:
+      - resend-keys
+  /resend-keys/{id}/rotate:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: key id to rotate
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: new key value
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.resendKeyRotateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/db.ResendAPIKeyRow'
+      security:
+      - Bearer: []
+      summary: 'Rotate a Resend API key: demote this row to disabled and insert a
+        fresh active row in the same slot with the new secret'
+      tags:
+      - resend-keys
+  /security/audit-log:
+    get:
+      parameters:
+      - description: filter by entity (e.g. mailbox, domain, ip_ban)
+        in: query
+        name: entity
+        type: string
+      - description: max rows (default 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.AuditLogRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: Recent admin mutations (audit trail)
+      tags:
+      - security
+  /security/auth-log:
+    get:
+      parameters:
+      - description: filter by IP
+        in: query
+        name: ip
+        type: string
+      - description: max rows (default 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.AuthAttemptRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: Recent authentication attempts
+      tags:
+      - security
+  /security/bans:
+    get:
+      parameters:
+      - description: only currently-active bans (default true)
+        in: query
+        name: active_only
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/db.BanRow'
+            type: array
+      security:
+      - Bearer: []
+      summary: List IP bans
+      tags:
+      - security
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ban
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.banCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handlers.banCreateResponse'
+      security:
+      - Bearer: []
+      summary: Manually ban an IP (absent/0 duration = permanent)
+      tags:
+      - security
+  /security/bans/{ip}:
+    delete:
+      parameters:
+      - description: ip address
+        in: path
+        name: ip
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - Bearer: []
+      summary: Lift all active bans for an IP
+      tags:
+      - security
+  /server/readiness:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/readiness.Report'
+      security:
+      - Bearer: []
+      summary: Direct-transport operational prerequisites (port-25 egress, PTR, HELO
+        identity, MX listener, DNSBL courtesy check)
+      tags:
+      - server
+  /settings/resend:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.resendSettingsResponse'
+      security:
+      - Bearer: []
+      summary: Current Resend webhook secret state (secret never returned — source
+        only). The API key is retired from settings; manage it per domain via the
+        Keys tab (/resend-keys).
+      tags:
+      - settings
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: webhook_secret to set or clear
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.resendSettingsRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.resendUpdateResponse'
+      security:
+      - Bearer: []
+      summary: Set or clear the Resend inbound webhook secret (panel value overrides
+        .env; empty or null clears back to .env). The API key is retired from this
+        endpoint — manage it per domain via the Keys tab (/resend-keys).
+      tags:
+      - settings
+  /webhooks/resend:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Returns 204 after successful idempotent processing. Temporary
+        processing failures return 503 so Resend retries the event.
+      parameters:
+      - description: svix message id
+        in: header
+        name: svix-id
+        type: string
+      - description: svix timestamp
+        in: header
+        name: svix-timestamp
+        type: string
+      - description: svix signature
+        in: header
+        name: svix-signature
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: unreadable body, unparseable event, or bad signature
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "413":
+          description: payload exceeds 5 MiB
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "503":
+          description: webhook secret missing or processing failed
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Resend event webhook (svix-signed; no bearer auth)
+      tags:
+      - webhooks
+securityDefinitions:
+  Bearer:
+    description: 'Opaque session token: "Bearer <token>"'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

@@ -1,0 +1,6 @@
+* text=auto
+
+# Files executed on Linux must keep LF endings even on Windows checkouts
+*.sh text eol=lf
+Makefile text eol=lf
+*.py text eol=lf

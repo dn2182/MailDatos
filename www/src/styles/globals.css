@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 220px;
+
+  /* Light theme — cool tinted glass over a soft aurora background */
+  --fg: 15 23 42; /* slate-900 */
+  --fg-muted: 71 85 105; /* slate-600 */
+  --fg-subtle: 148 163 184; /* slate-400 */
+  --surface: 255 255 255;
+  --line: 148 163 184;
+  --accent: 37 99 235; /* brand-600 */
+
+  --glass-fill: 255 255 255;
+  --glass-alpha: 0.55;
+  --glass-border: 255 255 255;
+  --glass-border-alpha: 0.6;
+
+  --aurora-1: 191 219 254; /* blue-200 */
+  --aurora-2: 221 214 254; /* violet-200 */
+  --aurora-3: 186 230 253; /* sky-200 */
+  --page-base: 241 245 249; /* slate-100 */
+
+  color-scheme: light;
+}
+
+.dark {
+  --fg: 241 245 249; /* slate-100 */
+  --fg-muted: 148 163 184; /* slate-400 */
+  --fg-subtle: 100 116 139; /* slate-500 */
+  --surface: 30 41 59; /* slate-800 */
+  --line: 71 85 105; /* slate-600 */
+  --accent: 96 165 250; /* brand-400 */
+
+  --glass-fill: 30 41 59;
+  --glass-alpha: 0.5;
+  --glass-border: 148 163 184;
+  --glass-border-alpha: 0.18;
+
+  --aurora-1: 30 58 138; /* blue-900 */
+  --aurora-2: 76 29 149; /* violet-900 */
+  --aurora-3: 12 74 110; /* sky-900 */
+  --page-base: 2 6 23; /* slate-950 */
+
+  color-scheme: dark;
+}
+
+body {
+  @apply text-fg antialiased;
+  min-height: 100vh;
+  background-color: rgb(var(--page-base));
+  background-image:
+    radial-gradient(60rem 60rem at 8% -10%, rgb(var(--aurora-1) / 0.7), transparent 60%),
+    radial-gradient(50rem 50rem at 100% 0%, rgb(var(--aurora-2) / 0.6), transparent 55%),
+    radial-gradient(55rem 55rem at 50% 120%, rgb(var(--aurora-3) / 0.55), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Liquid / tinted glass surfaces */
+.glass {
+  background-color: rgb(var(--glass-fill) / var(--glass-alpha));
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+  box-shadow:
+    0 8px 32px -8px rgb(2 6 23 / 0.25),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.25);
+}
+
+.glass-strong {
+  background-color: rgb(var(--glass-fill) / 0.78);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+}
+
+/* Inputs read as recessed glass */
+.glass-input {
+  background-color: rgb(var(--glass-fill) / 0.4);
+  border: 1px solid rgb(var(--line) / 0.4);
+}
+.glass-input:focus-visible {
+  outline: none;
+  border-color: rgb(var(--accent) / 0.7);
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.25);
+}
+
+/* Rendered help markdown (GET /help) */
+.markdown {
+  @apply text-sm text-fg-muted;
+}
+.markdown h1 {
+  @apply mb-3 mt-6 text-xl font-semibold text-fg first:mt-0;
+}
+.markdown h2 {
+  @apply mb-2 mt-6 text-lg font-semibold text-fg;
+}
+.markdown h3 {
+  @apply mb-2 mt-4 text-base font-semibold text-fg;
+}
+.markdown p {
+  @apply my-3 leading-relaxed;
+}
+.markdown ul {
+  @apply my-3 list-disc space-y-1 pl-6;
+}
+.markdown ol {
+  @apply my-3 list-decimal space-y-1 pl-6;
+}
+.markdown a {
+  @apply text-accent underline;
+}
+.markdown code {
+  @apply rounded bg-fg/10 px-1 py-0.5 font-mono text-xs text-fg;
+}
+.markdown pre {
+  @apply my-3 overflow-x-auto rounded-md bg-slate-900 p-3 text-xs text-slate-100;
+}
+.markdown pre code {
+  @apply bg-transparent p-0 text-slate-100;
+}
+.markdown table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.markdown th,
+.markdown td {
+  @apply border border-line/40 px-3 py-1.5 text-left;
+}
+.markdown blockquote {
+  @apply my-3 border-l-4 border-line/50 pl-4 text-fg-subtle;
+}
+
+/* Subtle entrance animations for overlays/toasts. Kept opacity-only (no
+   transform) so they never fight Radix's own positioning transforms. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 150ms ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.toast-item {
+  animation: toast-in 200ms ease-out;
+}
+.toast-item[data-state="closed"] {
+  animation: fade-in 150ms ease-in reverse;
+}
+
+/* Respect the user's motion preference everywhere, globally, in one place. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
