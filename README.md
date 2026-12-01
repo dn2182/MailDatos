@@ -1,5 +1,7 @@
 # MailDatos
 
+**English** | [Español](README.es.md)
+
 **A complete mail server built around the [Resend](https://resend.com) API.**
 
 Resend is very good at the hard part of email: getting messages delivered and accepting them from the rest of the internet. What it does not give you is a mail server. There are no mailboxes, no IMAP, no place for your team to open Thunderbird or Outlook and read their inbox.
