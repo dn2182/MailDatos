@@ -6,6 +6,7 @@
 MailDatos/
 ├── README.md                 product, install, and operations overview
 ├── LICENSE                   Apache License 2.0
+├── get.sh                    one-line installer: downloads and verifies the latest release
 ├── api/                      Go module, embedded UI, and database source
 ├── www/                      React/Vite admin panel
 ├── docs/                     maintainer and operator guides

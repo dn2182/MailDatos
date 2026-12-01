@@ -70,7 +70,25 @@ Direct mode additionally needs port 25 open in both directions, a stable public 
 
 ## Install
 
-Download the bundle for your architecture from the [Releases](../../releases) page, verify the checksum, and run the installer:
+On a fresh Ubuntu or Debian server, one command does everything:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dn2182/MailDatos/main/get.sh | sudo bash
+```
+
+It detects your architecture (x86-64 or arm64), downloads the latest release, verifies its checksum, and starts a guided wizard that asks a few questions. Press Enter to accept the defaults.
+
+Installer options go after `bash -s --`. For example, to include webmail:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dn2182/MailDatos/main/get.sh | sudo bash -s -- --with-roundcube
+```
+
+The bundle is unpacked to `/usr/local/src/maildatos-<version>-linux-<arch>/`. Its `scripts/` folder holds `install.sh` and `uninstall.sh`, which the commands further down refer to.
+
+### Manual install
+
+If you prefer not to pipe a script into a shell, download the bundle for your architecture from the [Releases](https://github.com/dn2182/MailDatos/releases) page and run the same steps by hand:
 
 ```bash
 sha256sum -c maildatos-<version>-linux-amd64.tar.gz.sha256
@@ -78,6 +96,8 @@ tar xzf maildatos-<version>-linux-amd64.tar.gz
 cd maildatos-<version>-linux-amd64
 sudo bash ./scripts/install.sh
 ```
+
+### What the installer does
 
 The wizard installs under `/opt/MailDatos`, applies the embedded database migrations, creates a restricted system user and a hardened systemd service, configures fail2ban, creates the first administrator, and offers mail TLS and Roundcube setup.
 
@@ -90,6 +110,8 @@ sudo bash ./scripts/install.sh --admin-proxy=ssl --admin-host admin.example.com
 The server needs no Go toolchain, no Node, no repository checkout and no separate SQL files.
 
 ### Other installer commands
+
+Run these from the unpacked bundle directory:
 
 ```bash
 sudo bash ./scripts/install.sh --dry-run
